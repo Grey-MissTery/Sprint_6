@@ -25,3 +25,4 @@ class OrderPage(BasePage):
     @allure.step('Проверяем подтверждение заказа')
     def check_order(self):
         return self.get_text_from_element(OrderPageLocators.CONFIRM_ORDER)
+    

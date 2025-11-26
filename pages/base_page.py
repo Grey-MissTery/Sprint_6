@@ -45,3 +45,4 @@ class BasePage:
     def switch_to_window(self):
         all_tabs = self.driver.window_handles
         self.driver.switch_to.window(all_tabs[-1])
+        

@@ -19,3 +19,4 @@ class MainPage(BasePage):
     def check_question_and_answer(self, num):
         self.click_to_question(num)
         return self.get_answer_text(num)
+    

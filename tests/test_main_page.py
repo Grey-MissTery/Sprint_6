@@ -1,7 +1,7 @@
 import allure
 import pytest
 from pages.main_page import MainPage
-from data import URL_MAIN_PAGE, EXPECTED_TEXT
+from data import URLs, ExpectedText
 
 @allure.description('''
 Проверка текста ответов в разделе «Вопросы о важном» на главной странице сервиса «Яндекс.Самокат»:
@@ -19,9 +19,9 @@ class TestMainPage:
     @allure.title('Параметризированный тест проверки текста ответов в разделе «Вопросы о важном»')
     def test_question_and_answer(self, num, driver): 
         main_page = MainPage(driver)
-        main_page.go_to_url(URL_MAIN_PAGE)  
+        main_page.go_to_url(URLs.MAIN_PAGE)  
         actual_text = main_page.check_question_and_answer(num)
-        expected_text = EXPECTED_TEXT[num] 
+        expected_text = ExpectedText.ANSWERS[num]
         
         assert actual_text == expected_text, (
             f"Текст ответа не совпадает.\n"
